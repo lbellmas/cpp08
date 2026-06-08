@@ -2,23 +2,16 @@
 #define EASYFIND_HPP
 
 #include <iostream>
+#include <vector>
+#include <algorithm>
 
 template <typename T>
-void easyfind(T container, int find)
+void easyfind(const T& container, int n)
 {
-    int p = 0;
+    typename T::const_iterator p = std::find(container.begin(), container.end(), n);
 
-    while (container[p])
-    {
-        if (container[p] == find)
-            break ;
-        p++;
-    }
-    if (container[p] == find)
-    {
-        std::cout << "Secuencia en la posicion: " << p << std::endl;
-        return ;
-    }
+    if (container.end() != p)
+        std::cout << "Secuencia en la posicion: " << std::distance(container.begin(), p) << std::endl;
     else
         std::cout << "Secuencia no encontrada" << std::endl;
 }
